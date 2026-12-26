@@ -1,16 +1,4 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Florin 2.1
+Run with Node 22.12+ and npm. Install with `npm ci`, start with `npm run dev`, and build with `npm run build`. Deploy the contents of dist to Netlify. The client handles /home and the root route.
+The contact email and developer credit are in src/pages/Home.jsx. The contact email is visible to everyone with site access. Edit src/lib/flowers.js to change bouquet details. Test the seven frame templates when changing public/Collage. Favorites are stored locally per browser and origin. Image sharing uses the system share sheet or clipboard when supported, with JPEG download available.
+Motion respects reduced-motion preferences. Optional notes are included in image exports and remain in page memory only.

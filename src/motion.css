@@ -1,0 +1,204 @@
+#home {
+  position: relative;
+  isolation: isolate;
+}
+.breeze {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  display: block;
+  width: 11px;
+  aspect-ratio: 1.55;
+  border-radius: 95% 15% 75% 15%;
+  background: linear-gradient(
+    135deg,
+    #ffefe4 3%,
+    var(--tone, #efa7ac) 64%,
+    #cf7083
+  );
+  pointer-events: none;
+}
+.fleck {
+  position: fixed;
+  z-index: 50;
+}
+.breeze i {
+  top: -5%;
+  animation: drift 15s linear infinite;
+  opacity: 0.6;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(20deg);
+  }
+  25% {
+    transform: translate(-34px, 19cqh) rotate(106deg) rotateX(48deg);
+  }
+  55% {
+    transform: translate(22px, 56cqh) rotate(215deg) rotateX(-30deg);
+  }
+  to {
+    transform: translate(-37px, 112cqh) rotate(356deg) rotateX(42deg);
+  }
+}
+.breeze {
+  container-type: size;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  body :is(button, a, summary):not(:disabled) {
+    cursor:
+      url("/bloom.svg") 2 2,
+      auto;
+  }
+  body :is(button, a, summary):not(:disabled) {
+    cursor:
+      url("/bloom.svg") 2 2,
+      pointer;
+  }
+  .pic {
+    transition: transform 0.35s ease-out;
+  }
+  article:hover .pic {
+    transform: translateY(-5px);
+  }
+  .heroPic img {
+    translate: var(--mx, 0px) var(--my, 0px);
+    transition:
+      translate 0.42s ease-out,
+      transform 0.6s;
+  }
+  nav a:before {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    height: 2px;
+    width: 70%;
+    background: var(--red);
+    scale: 0 1;
+    transition: scale 0.25s;
+  }
+  nav a:hover:before {
+    scale: 1;
+  }
+}
+.intro > * {
+  animation: rise 0.72s cubic-bezier(0.15, 0.7, 0.28, 1) backwards;
+}
+.intro h1 {
+  animation-delay: 0.07s;
+}
+.intro p {
+  animation-delay: 0.15s;
+}
+.intro .actions {
+  animation-delay: 0.22s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 19px;
+  }
+}
+@keyframes glint {
+  50% {
+    scale: 0.75;
+    rotate: 18deg;
+    opacity: 0.55;
+  }
+}
+.spark {
+  animation: glint 4s ease-in-out infinite;
+}
+@keyframes beat {
+  38% {
+    scale: 1.4;
+    rotate: -11deg;
+  }
+  70% {
+    scale: 0.9;
+  }
+  90% {
+    scale: 1.1;
+  }
+}
+.heart[aria-pressed="true"] svg,
+.count {
+  animation: beat 0.45s ease-out;
+}
+button:active:not(:disabled) {
+  scale: 0.96;
+}
+dialog[open],
+aside,
+.toast,
+.opened,
+details[open] p {
+  animation: rise 0.32s ease-out;
+}
+dialog[open] .preview img {
+  animation: unfold 0.55s cubic-bezier(0.16, 0.9, 0.25, 1);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(0.86);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grid article,
+    .garden > *,
+    footer .row {
+      animation: rise both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+.heroPic {
+  touch-action: pan-y pinch-zoom;
+}
+.note {
+  display: block;
+  height: auto;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.note input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.note:focus-within {
+  outline: none;
+}
+.note input:focus {
+  outline: 2px solid var(--red);
+}
+dialog .actions {
+  margin-top: 20px;
+}
+@media (max-width: 700px) {
+  .breeze i:nth-child(2n) {
+    display: none;
+  }
+  .note input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breeze {
+    display: none;
+  }
+}
